@@ -112,7 +112,7 @@
         .then(function (bundle) {
           return ((bundle && bundle.entry) || []).map(function (entry) { return entry.resource; }).filter(Boolean);
         })
-        .catch(function () { return []; });
+        .catch(function () { return Object.assign([], { unavailable: true }); });
     }
 
     function showSummary(data) {
@@ -137,7 +137,7 @@
       list.textContent = "";
       if (!items.length) {
         var empty = document.createElement("li");
-        empty.textContent = "None recorded";
+        empty.textContent = items.unavailable ? "Could not load this information." : "None recorded";
         list.appendChild(empty);
         return;
       }
